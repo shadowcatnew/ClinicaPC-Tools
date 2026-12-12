@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $testRoot = [IO.Path]::GetFullPath((Join-Path $root '.test-work'))
 $work = Join-Path $testRoot ('navegadores con espacios-' + [guid]::NewGuid().ToString('N'))

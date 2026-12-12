@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $testRoot = [IO.Path]::GetFullPath((Join-Path $root '.test-work'))
 $work = Join-Path $testRoot ('reinicio-' + [guid]::NewGuid().ToString('N'))
@@ -12,7 +12,10 @@ function Wait-Server([string]$version, [int]$oldPid = 0, [int]$attempts = 130) {
     for ($i = 0; $i -lt $attempts; $i++) {
         try {
             $ping = Invoke-RestMethod ('http://127.0.0.1:{0}/ping' -f $port) -TimeoutSec 1
-            if ($ping.app -eq 'ClinicaPC-Tools' -and $ping.base -eq $install -and $ping.version -eq $version -and (!$oldPid -or $ping.pid -ne $oldPid)) { return $ping }
+            if ($ping.app -eq 'ClinicaPC-Tools' -and $ping.base -eq $install -and $ping.version -eq $version -and (!$oldPid -or $ping.pid -ne $oldPid)) {
+                $status = Invoke-RestMethod ('http://127.0.0.1:{0}/updates/status' -f $port) -TimeoutSec 1
+                if ($status.phase -ne 'applying') { return $ping }
+            }
         } catch { }
         Start-Sleep -Milliseconds 250
     }

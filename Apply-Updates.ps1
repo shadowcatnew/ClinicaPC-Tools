@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Root, [Parameter(Mandatory=$true)][string]$DataDirectory, [int]$WaitProcessId = 0)
+﻿param([Parameter(Mandatory=$true)][string]$Root, [Parameter(Mandatory=$true)][string]$DataDirectory, [int]$WaitProcessId = 0)
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath($Root).TrimEnd('\')
 if ($Root -eq [IO.Path]::GetPathRoot($Root).TrimEnd('\')) { throw 'No se puede actualizar la raíz del disco.' }
@@ -81,7 +81,8 @@ try {
         if ((Get-FileHash -LiteralPath $entry.path -Algorithm SHA256).Hash -ne $entry.hash) { throw 'No se pudo verificar el archivo instalado.' }
     }
     Move-Item -LiteralPath $pending -Destination (Join-Path $work 'applied-plan.json') -Force
-    Write-State 'idle' $null
+    # El servidor nuevo sigue bloqueando otras actualizaciones hasta terminar esta verificación.
+    Write-State 'applying' $null
     Start-Server
     $port = if ($env:CLINICAPC_PORT) { [int]$env:CLINICAPC_PORT } else { 9876 }
     $ready = $false
@@ -96,12 +97,13 @@ try {
     # Se conserva la última copia de recuperación; los otros temporales pertenecen a este actualizador.
     foreach ($child in Get-ChildItem -LiteralPath $work -Force) {
         $resolved = [IO.Path]::GetFullPath($child.FullName)
-        if ($child.Name -notin @('backup', 'applied-plan.json') -and $resolved.StartsWith($work + '\', [StringComparison]::OrdinalIgnoreCase)) { Remove-Item -LiteralPath $resolved -Recurse -Force }
+        if ($child.Name -notin @('backup', 'applied-plan.json') -and $resolved.StartsWith($work + '\', [StringComparison]::OrdinalIgnoreCase)) { Remove-Item -LiteralPath $resolved -Recurse -Force -ErrorAction SilentlyContinue }
     }
     foreach ($old in Get-ChildItem -LiteralPath $jobs -Directory) {
         $resolved = [IO.Path]::GetFullPath($old.FullName)
-        if ($resolved -ne $work -and $old.Name -match '^[a-f0-9-]{36}$' -and $resolved.StartsWith($jobs + '\', [StringComparison]::OrdinalIgnoreCase) -and -not ($old.Attributes -band [IO.FileAttributes]::ReparsePoint)) { Remove-Item -LiteralPath $resolved -Recurse -Force }
+        if ($resolved -ne $work -and $old.Name -match '^[a-f0-9-]{36}$' -and $resolved.StartsWith($jobs + '\', [StringComparison]::OrdinalIgnoreCase) -and -not ($old.Attributes -band [IO.FileAttributes]::ReparsePoint)) { Remove-Item -LiteralPath $resolved -Recurse -Force -ErrorAction SilentlyContinue }
     }
+    Write-State 'idle' $null
     exit 0
 } catch {
     $message = $_.Exception.Message

@@ -440,7 +440,7 @@ http.createServer(async (req, res) => {
     }
     if (u.pathname === '/updates/status' && req.method === 'GET') {
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-        res.end(JSON.stringify({ ...updater.state, active: updater.active, running: !!updater.pending })); return;
+        res.end(JSON.stringify(updater.status())); return;
     }
     if (u.pathname === '/updates/check' && req.method === 'POST') {
         const origin = req.headers.origin;

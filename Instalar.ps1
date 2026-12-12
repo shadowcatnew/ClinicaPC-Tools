@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$PackageRoot = '',
     [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'ClinicaPC-Tools'),

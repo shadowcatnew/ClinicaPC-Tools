@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Request)
+﻿param([Parameter(Mandatory=$true)][string]$Request)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $job = Get-Content -LiteralPath $Request -Raw | ConvertFrom-Json

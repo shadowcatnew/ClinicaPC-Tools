@@ -117,3 +117,11 @@ test('un paquete completo prepara servidor, módulos nuevos y runtimes; una vers
     assert.equal(plan.expectedVersion,'10.0');assert.ok(plan.entries.some(entry=>entry.path==='new-helper.js'));
     assert.equal(JSON.parse(fs.readFileSync(path.join(f.root,'release.json'))).version,'9.0');
 });
+test('no admite otra actualización mientras el ayudante verifica el servidor reiniciado', async t => {
+    let calls=0;
+    const f=fixture(t,{ytdlp:async()=>{calls++;return candidate('2026.1.1');}});
+    f.updater.state.phase='applying';f.updater.state.lastApplied=f.options.now();f.updater.save();
+    await f.updater.check(true);assert.equal(calls,0);assert.equal(f.updater.status().phase,'applying');
+    const saved=JSON.parse(fs.readFileSync(f.updater.stateFile));saved.phase='idle';fs.writeFileSync(f.updater.stateFile,JSON.stringify(saved));
+    assert.equal(f.updater.status().phase,'idle');await f.updater.check(true);assert.equal(calls,1);
+});

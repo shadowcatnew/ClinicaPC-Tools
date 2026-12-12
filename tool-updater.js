@@ -25,6 +25,16 @@ class ToolsUpdater {
         if (['checking', 'downloading', 'restarting'].includes(this.state.phase)) this.state.phase = 'idle';
     }
     save() { this.state.updatedAt = this.now(); writeJSON(this.stateFile, this.state); }
+    status() {
+        if (this.state.phase === 'applying') {
+            const external = readJSON(this.stateFile, this.state);
+            if (external.phase !== 'applying') this.state = external;
+            else if (this.now() - (external.lastApplied || this.now()) > 300000) {
+                this.state.phase = 'error'; this.state.error = 'La verificación del reinicio quedó interrumpida. El servidor está activo; puedes volver a buscar actualizaciones.'; this.save();
+            }
+        }
+        return { ...this.state, active: this.active, running: !!this.pending };
+    }
     async acquire() {
         if (this.restarting) throw new Error('El servidor está reiniciándose para aplicar actualizaciones. Reintenta en unos segundos.');
         this.active++; let released = false;
@@ -47,8 +57,15 @@ class ToolsUpdater {
         return values;
     }
     check(force = false) {
+        this.status();
         if (this.pending) return this.pending;
         if (this.restarting) return Promise.resolve(false);
+        if (this.state.phase === 'applying') {
+            this.deferredForce = force || this.deferredForce;
+            clearTimeout(this.deferredTimer);
+            this.deferredTimer = setTimeout(() => this.check(this.deferredForce), 1000); this.deferredTimer.unref();
+            return Promise.resolve(false);
+        }
         this.readyToRestart ||= fs.existsSync(path.join(this.dataDirectory, 'updates', 'pending.json'));
         if (this.readyToRestart) { if (!this.active) this.commit(); else { this.state.phase = 'waiting'; this.save(); } return Promise.resolve(false); }
         const now = this.now();
