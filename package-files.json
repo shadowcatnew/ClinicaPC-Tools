@@ -1,0 +1,8 @@
+[
+  "server.js", "updater.js", "tool-updater.js", "update-catalog.js", "update-io.js", "Apply-Updates.ps1", "Extract-Update.ps1", "update-source.json", "package-files.json",
+  "subtitles.js", "clip.js", "instalar.html", "ClinicaPC-YouTube.user.js", "release.json", "runtime-versions.json",
+  "third-party/ffmpeg-LICENSE.txt", "third-party/ffmpeg-README.txt", "third-party/deno-LICENSE.md", "third-party/yt-dlp-LICENSE.txt",
+  "YouTube-MP3-PRO.user.js", "YouTube-MP4-PRO.user.js", "YouTube-Subtitulos-PRO.user.js", "Servidor de descarga YT.exe",
+  "yt-dlp.exe", "ffmpeg.exe", "ffprobe.exe", "deno.exe", "node/node.exe", "node/LICENSE", "node/README.md", "mp3pro.ico",
+  "Lanzador.vbs", "iniciar-servidor.bat", "Instalar.cmd", "Instalar-botones.cmd", "Instalar.ps1", "Desinstalar.ps1", "Desinstalar.cmd", "LEEME.md", "LicenciaLite.html"
+]

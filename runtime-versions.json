@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-12",
+  "tools": [
+    {
+      "sha256": "0F5ADBD4CE3862A1E2105A32F0EEEF8343CE57292547CA2E41B2F82FFB86DC73",
+      "source": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip",
+      "version": "26.15.0",
+      "file": "node/node.exe"
+    },
+    {
+      "sha256": "0C4AF03C7512CD49FB3133539A75D4DF13359EA4DC60FBF0029C8303EC061B88",
+      "source": "https://github.com/denoland/deno/releases/tag/v2.9.9",
+      "version": "2.9.9",
+      "file": "deno.exe"
+    },
+    {
+      "sha256": "AC8ABEF21E2C2A6A341CFF7969B05497AAD40390B22BEB5AB1BD1CDCF8792DF5",
+      "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06",
+      "version": "2026.12.06",
+      "file": "yt-dlp.exe"
+    },
+    {
+      "sha256": "ED8F66CB877087A96F5BBB40A2944F0E764F2AD8870D5CB647360D912E62BC07",
+      "source": "https://www.gyan.dev/ffmpeg/builds/",
+      "version": "9.1",
+      "file": "ffmpeg.exe"
+    },
+    {
+      "sha256": "DF0199F606FAA88E9AD192732A7C3987ACFB647663534C297772E17730611A08",
+      "source": "https://www.gyan.dev/ffmpeg/builds/",
+      "version": "9.1",
+      "file": "ffprobe.exe"
+    }
+  ]
+}

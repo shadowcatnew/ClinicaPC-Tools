@@ -1,0 +1,26 @@
+*.exe
+*.exe.old
+*.lnk
+dist/
+node/
+.test-work/
+.runtime-downloads/
+data/
+updates/
+cookies*.txt
+config.json
+browser.json
+installation.json
+manifest.json
+*.log
+log.txt
+yt_dlp_plugins/
+.env*
+*.pem
+*.key
+OKserver.js
+serverALLFORMATS-OK.js
+serverFUNCIONAL-MP3-MP4.js
+serverSIN WEBP.js
+mp3.txt
+Mp3EzJS.txt

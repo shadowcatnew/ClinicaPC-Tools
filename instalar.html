@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configurar YouTube · Clínica del PC</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#111420;color:#edf1ff;font:16px/1.6 system-ui,sans-serif}main{max-width:880px;margin:40px auto;padding:0 24px}h1{font-size:36px;line-height:1.2;margin:14px 0}h2{font-size:22px;margin:0 0 8px}section{background:#1c2133;padding:24px;margin:18px 0;border:1px solid #343d56;border-radius:16px}a{color:#b7ceff}.button,button{display:inline-block;background:#4674ed;color:white;text-decoration:none;padding:12px 18px;border:0;border-radius:9px;margin:5px 8px 5px 0;cursor:pointer;font:600 15px system-ui}.yellow{background:#ffd400;color:#171717}.muted{color:#b7c1db}.badge{display:inline-block;font-size:12px;background:#29314b;border-radius:20px;padding:4px 12px}#status,#suite-status{padding:10px 16px;background:#29314b;border-radius:8px}code{overflow-wrap:anywhere}details{margin-top:20px}summary{cursor:pointer;font-weight:600}small{display:block;color:#b7c1db}.number{color:#ffd400;margin-right:8px}ol{padding-left:22px}#action-message{min-height:25px}button:disabled{opacity:.55;cursor:wait}.tip{border-left:3px solid #ffd400;padding-left:14px}
+</style>
+<main>
+<span class="badge">CLÍNICA DEL PC · WINDOWS 10/11 x64</span>
+<h1>Los tres botones, una sola instalación</h1>
+<p>Tu servidor ya está preparado. Elige dónde quieres añadir AUDIO, VIDEO y SUBTÍTULOS. Todos los pasos se abrirán en ese navegador.</p>
+<p id="status" role="status">Comprobando servidor…</p>
+<p id="action-message" role="status"></p>
+<section><h2>Tu navegador</h2><p id="browser-status" role="status">Comprobando navegador elegido…</p>
+<button data-action="choose">Elegir o cambiar navegador</button>
+<small>Opera, Opera GX, Chrome, Edge o Firefox. Si no se detecta, puedes seleccionar su archivo .exe con «Examinar».</small></section>
+<section><h2><span class="number">1.</span>Instala Tampermonkey</h2>
+<p>Abre la tienda del navegador elegido y confirma <strong>Añadir extensión</strong>. Si ya lo tienes en ese navegador, continúa con el permiso.</p>
+<button data-action="extension" disabled>Abrir Tampermonkey</button>
+<p id="permission-help">En los detalles de Tampermonkey, activa «Permitir scripts de usuario» o «Modo de desarrollador» si tu navegador lo solicita.</p>
+<button data-action="permissions" disabled>Abrir el permiso de scripts</button>
+<small><a target="_blank" rel="noopener" href="https://www.tampermonkey.net/faq.php?locale=es&q=Q209">Ver las instrucciones oficiales con imágenes</a></small>
+</section>
+<section><h2><span class="number">2.</span>Añade AUDIO + VIDEO + SUBTÍTULOS</h2>
+<p>Este botón abre el instalador de Tampermonkey. Revisa el complemento y pulsa <strong>Instalar</strong> una sola vez. Incluye los tres botones y sus ajustes.</p>
+<button class="yellow" data-action="install" disabled>Instalar los 3 botones juntos</button>
+<p class="muted">Si aparece un aviso para permitir la conexión con este equipo, confírmalo para que los botones puedan comunicarse con el servidor local.</p>
+<details><summary>¿Se abre el código o no aparece el instalador?</summary>
+<ol><li>En el navegador elegido, abre el icono de Tampermonkey → <strong>Panel de control</strong> → <strong>Utilidades</strong>.</li>
+<li>En <strong>Instalar desde URL</strong>, pega esta dirección y pulsa <strong>Instalar</strong>:</li></ol>
+<p><code id="suite-url">http://127.0.0.1:9876/scripts/ClinicaPC-YouTube.user.js</code></p>
+<button id="copy-url">Copiar dirección</button>
+<p>También puedes crear un script nuevo y pegar el complemento completo: <button id="copy-script">Copiar complemento</button></p>
+<a href="/scripts/ClinicaPC-YouTube.user.js" target="_blank">Ver el complemento único</a>
+</details>
+<details><summary>Ya tenía instalados los tres scripts por separado</summary>
+<p>Desactiva en Tampermonkey las entradas antiguas de MP3, MP4 y Subtítulos y conserva únicamente <strong>ClinicaPC YouTube - AUDIO, VIDEO y SUBTÍTULOS</strong>. Luego recarga YouTube.</p>
+<p>Si prefieres mantener la instalación anterior, puedes actualizar cada script:</p>
+<a href="/scripts/YouTube-MP3-PRO.user.js" target="_blank">Instalar AUDIO / MP3</a> ·
+<a href="/scripts/YouTube-MP4-PRO.user.js" target="_blank">Instalar VIDEO / MP4</a> ·
+<a href="/scripts/YouTube-Subtitulos-PRO.user.js" target="_blank">Instalar SUBTÍTULOS</a>
+</details>
+</section>
+<section><h2><span class="number">3.</span>Abre YouTube</h2>
+<p id="suite-status" role="status">Después de instalar, pulsa «Comprobar instalación» para verificar el complemento en este navegador.</p>
+<button id="verify">Comprobar instalación</button><button data-action="youtube" disabled>Abrir YouTube</button>
+<p>Recarga un video: aparecerán <strong>AUDIO</strong>, <strong>VIDEO</strong> y <strong>SUBTÍTULOS</strong> junto a sus acciones.</p>
+<small>Los tres botones se agrupan bajo la información del video. Si YouTube cambia ese espacio, aparecen en una barra flotante abajo a la izquierda. Su × la oculta hasta recargar la página.</small>
+<p>En AUDIO y VIDEO puedes activar <strong>Recortar (opcional)</strong> y elegir <strong>Inicio</strong> y <strong>Final</strong>. Admite segundos, mm:ss o hh:mm:ss, y permite tomar la posición actual del reproductor. Desactiva la casilla para descargar el archivo completo.</p>
+<details><summary>El complemento está activado pero no veo los botones</summary>
+<p>Comprueba primero el mensaje de instalación de esta sección. «Instalado» en Tampermonkey no siempre significa que el navegador permita ejecutarlo.</p>
+<ol><li>Abre Tampermonkey desde el mismo navegador y confirma que <strong>ClinicaPC YouTube - AUDIO, VIDEO y SUBTÍTULOS</strong> está activado para YouTube.</li>
+<li>En los ajustes de la extensión, comprueba el acceso a <strong>youtube.com</strong> y <strong>127.0.0.1</strong>. Si tu navegador solicita «Permitir scripts de usuario» o «Modo de desarrollador», revisa ese permiso en el paso 1.</li>
+<li>Si la guía detecta una versión antigua, pulsa <strong>Instalar los 3 botones juntos</strong> y confirma <strong>Actualizar</strong> en Tampermonkey. Recarga YouTube después.</li></ol></details>
+<small>Los paneles se acomodan abajo a la derecha y se reajustan al cerrar uno. La tuerca de SUBTÍTULOS permite exportar SRT, VTT o TXT, con o sin numeración, tiempos y renglones.</small>
+</section>
+<p class="tip">Para tu hermano: solo necesita este setup. No tiene que instalar Node.js, Python ni copiar scripts uno por uno. Las confirmaciones de Tampermonkey se completan en el navegador.</p>
+<section><h2>Actualizaciones</h2><p>El servidor, los scripts y las herramientas se comprueban cada 24 horas. Las nuevas versiones se descargan y verifican; se aplican cuando no hay descargas activas. Si hace falta, el servidor se reinicia sin abrir ventanas.</p>
+<button id="check-updates">Buscar actualizaciones ahora</button><p id="updates-status" role="status">Consultando actualizador…</p><p id="updates-tools" class="muted"></p>
+<small>Tampermonkey comprueba las nuevas versiones del complemento desde GitHub. Si aún no se actualizó, usa «Instalar los 3 botones juntos» y confirma «Actualizar». La propia extensión se actualiza mediante la tienda del navegador.</small></section>
+<details><summary>Servidor y ayuda</summary><p>El servidor se inicia sin ventana al entrar en Windows. El actualizador conserva una copia de recuperación para restaurar la versión anterior si una actualización impide arrancar.</p>
+<p>Para volver a esta guía, usa el acceso directo <strong>Instalar botones YouTube</strong>. Si la guía está dentro de otra app, pulsa:</p><button data-action="guide">Abrir esta guía en el navegador elegido</button>
+<p>Registros: <code>%LOCALAPPDATA%\ClinicaPC-Tools\data\servidor.log</code></p></details>
+</main>
+<script>
+const message = document.getElementById('action-message');
+const updatesButton = document.getElementById('check-updates');
+async function checkUpdates() {
+ try {
+  const response = await fetch('/updates/status', {signal:AbortSignal.timeout(3000)});
+  if (!response.ok) throw new Error(); const state = await response.json();
+  const labels = {checking:'Comprobando nuevas versiones…',downloading:'Descargando y verificando actualizaciones…',waiting:'Esperando a que terminen las descargas…',restarting:'Aplicando actualizaciones y reiniciando el servidor…',applying:'Aplicando actualizaciones…',idle:'Actualizador preparado. Todo comprobado.',error:'No se completaron todas las actualizaciones. Se reintentará automáticamente.'};
+  document.getElementById('updates-status').textContent = (labels[state.phase] || 'La comprobación automática comienza al iniciar el servidor.') + (state.error ? ' '+state.error : '');
+  document.getElementById('updates-tools').textContent = Object.values(state.items || {}).map(tool => (tool.name || '')+': '+(tool.version || 'pendiente')+(tool.status==='error'?' · error':tool.status==='updated'?' · actualizado':tool.status==='prepared'?' · preparado':'')).join(' | ');
+  updatesButton.disabled = !!state.running || ['downloading','restarting','applying','checking','waiting'].includes(state.phase);
+ } catch (_) { document.getElementById('updates-status').textContent='No se puede consultar el actualizador. Si el servidor se está reiniciando, espera unos segundos.'; }
+}
+updatesButton.addEventListener('click', async () => {
+ updatesButton.disabled = true;
+ try { const response = await fetch('/updates/check', {method:'POST',signal:AbortSignal.timeout(3000)}); if(!response.ok)throw new Error('No se pudo solicitar la actualización');document.getElementById('updates-status').textContent='Comprobación solicitada. Esperando novedades…'; }
+ catch(error){document.getElementById('updates-status').textContent=error.message;updatesButton.disabled=false;}
+});
+let selectedBrowser = null;
+async function checkBrowser() {
+ try {
+  const response = await fetch('/setup/browser', {signal:AbortSignal.timeout(3000)});
+  if (!response.ok) throw new Error();
+  const result = await response.json(); selectedBrowser = result.browser;
+  document.getElementById('browser-status').textContent = selectedBrowser ? 'Navegador elegido: '+selectedBrowser.name : 'Elige el navegador antes de continuar.';
+  for (const button of document.querySelectorAll('[data-action]')) {
+   if (!['choose','guide'].includes(button.dataset.action) && !button.dataset.busy) button.disabled = !selectedBrowser;
+  }
+  document.getElementById('permission-help').textContent = selectedBrowser?.id === 'firefox' ? 'En about:addons, comprueba que Tampermonkey esté activado. Firefox no requiere activar el modo de desarrollador de Chrome.' :
+   selectedBrowser?.id.startsWith('opera') ? 'En opera://extensions/, comprueba que Tampermonkey esté activado. Si Opera solicita permitir scripts de usuario o activar el modo de desarrollador, habilita ese permiso. La extensión debe estar instalada en Opera.' :
+   'En los detalles de Tampermonkey, activa «Permitir scripts de usuario» o «Modo de desarrollador» si tu navegador lo solicita.';
+ } catch (_) { document.getElementById('browser-status').textContent = 'No se pudo consultar el navegador. Comprueba el servidor.'; }
+}
+for (const button of document.querySelectorAll('[data-action]')) button.addEventListener('click', async () => {
+ button.disabled = true; button.dataset.busy = '1';
+ try {
+  const response = await fetch('/setup/browser', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:button.dataset.action}),signal:AbortSignal.timeout(12000)});
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'No se pudo abrir el navegador');
+  message.textContent = button.dataset.action === 'choose' || !selectedBrowser ? 'Elige el navegador en la ventana de configuración. La guía se abrirá allí al continuar.' : 'Se solicitó abrir '+selectedBrowser.name+'. Completa allí el paso y vuelve a esta guía.';
+ } catch (error) { message.textContent = error.message; }
+ finally { delete button.dataset.busy; button.disabled = false; checkBrowser(); }
+});
+document.getElementById('verify').addEventListener('click', () => location.reload());
+document.getElementById('copy-url').addEventListener('click', async () => {
+ try { await navigator.clipboard.writeText(document.getElementById('suite-url').textContent); message.textContent='Dirección copiada. Pégala en «Instalar desde URL» de Tampermonkey.'; }
+ catch (_) { message.textContent='Selecciona y copia la dirección que aparece en esta página.'; }
+});
+document.getElementById('copy-script').addEventListener('click', async () => {
+ try { const response=await fetch('/scripts/ClinicaPC-YouTube.user.js'); if(!response.ok)throw new Error('No se pudo obtener el complemento'); await navigator.clipboard.writeText(await response.text());message.textContent='Complemento copiado. Pégalo en un script nuevo de Tampermonkey y guarda.'; }
+ catch (error) { message.textContent=error.message; }
+});
+async function check() {
+ const status = document.getElementById('status');
+ let serverVersion = null;
+ try {
+  const response=await fetch('/ping',{signal:AbortSignal.timeout(3000)}); const data=await response.json();
+  if(!response.ok || data.app!=='ClinicaPC-Tools')throw new Error();
+  serverVersion=data.version;
+  status.textContent='Servidor activo · versión '+data.version;status.style.background='#164b39';
+ } catch(_) { status.textContent='Servidor no disponible. Abre «Servidor de descarga YT» y vuelve a esta guía.';status.style.background='#633c27'; }
+ const version=document.documentElement.getAttribute('data-clinicapc-suite');
+ const state=document.getElementById('suite-status');
+ if(version && serverVersion && version!==serverVersion){state.textContent='Complemento antiguo: versión '+version+'. Pulsa «Instalar los 3 botones juntos» y confirma «Actualizar» para instalar la versión '+serverVersion+'.';state.style.background='#633c27';}
+ else if(version){state.textContent='Complemento ejecutándose en este navegador · versión '+version;state.style.background='#164b39';}
+ else {state.textContent='No se detecta el complemento ejecutándose en esta guía. Si ya está instalado, revisa su activación, los permisos de scripts y el acceso a 127.0.0.1; después pulsa «Comprobar instalación».';state.style.background='#633c27';}
+}
+check();checkBrowser();checkUpdates();setInterval(() => { check(); checkBrowser(); checkUpdates(); },3000);
+</script>
+</html>
